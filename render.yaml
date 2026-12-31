@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: shadow-xfilter
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # Mandatory
+      - {key: API_ID, sync: false}
+      - {key: API_HASH, sync: false}
+      - {key: BOT_TOKEN, sync: false}
+      - {key: ADMINS, sync: false}
+      - {key: LOG_CHANNEL, sync: false}
+      - {key: DATABASE_URI, sync: false}
+      # Recommended
+      - {key: CHANNELS, sync: false}
+      - {key: TMDB_API_KEY, sync: false}
+      - {key: REQUEST_CHANNEL, sync: false}
+      # Optional
+      - {key: VERIFY_LOG_CHANNEL, sync: false}
+      # Optional: extra databases
+      - {key: DATABASE_URI2, sync: false}
+      - {key: DATABASE_URI3, sync: false}
+      - {key: DATABASE_URI4, sync: false}
+      - {key: DATABASE_URI5, sync: false}
+      - {key: DATABASE_URI6, sync: false}
+      - {key: DATABASE_URI7, sync: false}
+      - {key: DATABASE_URI8, sync: false}
+      - {key: DATABASE_URI9, sync: false}
+      - {key: DATABASE_URI10, sync: false}

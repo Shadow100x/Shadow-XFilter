@@ -1,0 +1,84 @@
+{
+  "name": "Shadow XFilter",
+  "description": "Telegram auto-filter bot: indexes your storage channels and serves searches.",
+  "stack": "container",
+  "env": {
+    "API_ID": {
+      "description": "MANDATORY - Telegram API ID from my.telegram.org",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "MANDATORY - Telegram API hash from my.telegram.org",
+      "required": true
+    },
+    "BOT_TOKEN": {
+      "description": "MANDATORY - Bot token from @BotFather",
+      "required": true
+    },
+    "ADMINS": {
+      "description": "MANDATORY - Your Telegram user ID (spaces between several)",
+      "required": true
+    },
+    "LOG_CHANNEL": {
+      "description": "MANDATORY - Private log channel ID, starts with -100 (bot must be admin)",
+      "required": true
+    },
+    "DATABASE_URI": {
+      "description": "MANDATORY - MongoDB connection link",
+      "required": true
+    },
+    "CHANNELS": {
+      "description": "Recommended - Channels that hold your files (bot must be admin)",
+      "required": false
+    },
+    "TMDB_API_KEY": {
+      "description": "Recommended - Free themoviedb.org key for posters",
+      "required": false
+    },
+    "REQUEST_CHANNEL": {
+      "description": "Recommended - Channel where requests are posted",
+      "required": false
+    },
+    "VERIFY_LOG_CHANNEL": {
+      "description": "Optional - Channel that records completed verifications",
+      "required": false
+    },
+    "DATABASE_URI2": {
+      "description": "Optional - Extra MongoDB link #2",
+      "required": false
+    },
+    "DATABASE_URI3": {
+      "description": "Optional - Extra MongoDB link #3",
+      "required": false
+    },
+    "DATABASE_URI4": {
+      "description": "Optional - Extra MongoDB link #4",
+      "required": false
+    },
+    "DATABASE_URI5": {
+      "description": "Optional - Extra MongoDB link #5",
+      "required": false
+    },
+    "DATABASE_URI6": {
+      "description": "Optional - Extra MongoDB link #6",
+      "required": false
+    },
+    "DATABASE_URI7": {
+      "description": "Optional - Extra MongoDB link #7",
+      "required": false
+    },
+    "DATABASE_URI8": {
+      "description": "Optional - Extra MongoDB link #8",
+      "required": false
+    },
+    "DATABASE_URI9": {
+      "description": "Optional - Extra MongoDB link #9",
+      "required": false
+    },
+    "DATABASE_URI10": {
+      "description": "Optional - Extra MongoDB link #10",
+      "required": false
+    }
+  },
+  "repository": "https://github.com/Shadow100x/Shadow-XFilter"
+}

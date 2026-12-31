@@ -1,0 +1,9 @@
+kurigram>=2.2.26
+tgcrypto>=1.2.5
+pymongo>=4.13
+aiohttp>=3.9
+Pillow>=10
+rapidfuzz>=3.6
+git+https://github.com/DreamXBotz/IMDBKit.git@main
+uvloop>=0.19; sys_platform != "win32"
+tzdata>=2024.1

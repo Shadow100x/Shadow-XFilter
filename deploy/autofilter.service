@@ -1,0 +1,18 @@
+# VPS: copy to /etc/systemd/system/autofilter.service, adjust paths and user, then
+#   sudo systemctl daemon-reload && sudo systemctl enable --now autofilter
+[Unit]
+Description=Auto-Filter Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=autofilter
+WorkingDirectory=/opt/autofilter
+EnvironmentFile=/opt/autofilter/.env
+ExecStart=/opt/autofilter/.venv/bin/python -m bot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
