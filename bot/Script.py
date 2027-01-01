@@ -75,7 +75,7 @@ class script(object):
 ✯ ━━━━━ ✧ ━━ ✧ ━━━━━✯
 
 ⚜️ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ : <a href="{updates_url}">ꜱʜᴀᴅᴏᴡ xꜰɪʟᴛᴇʀ</a></b>
-🤖 <b>ʙᴏᴛ :</b> @{bot_username}
+🤖 <b>ʙᴏᴛ : <a href="https://t.me/{bot_username}">{bot_name}</a></b>
 
 📢 <a href="{updates_url}">ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ</a>
 💬 <a href="{support_url}">ꜱᴜᴘᴘᴏʀᴛ ɢʀᴏᴜᴘ</a>{search_group}
@@ -574,7 +574,7 @@ User id: <code>{user_id}</code></b>"""
         ('words', 'library', 'admin', 'Jᴜɴᴋ ᴡᴏʀᴅꜱ',
          'ᴊᴜɴᴋ ᴡᴏʀᴅꜱ',
          'ʀᴇᴍᴏᴠᴇ ᴜɴᴡᴀɴᴛᴇᴅ ᴛᴀɢꜱ ꜰʀᴏᴍ ꜰɪʟᴇ ɴᴀᴍᴇꜱ.',
-         (('/badword', 'ᴀᴅᴅ, ʀᴇᴍᴏᴠᴇ ᴏʀ ᴛᴇꜱᴛ'), ('/badwords', 'ᴀᴘᴘʀᴏᴠᴇᴅ ᴀɴᴅ ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅꜱ'), ('/reclean', 'ᴄʟᴇᴀɴ ᴇᴠᴇʀʏ ꜱᴛᴏʀᴇᴅ ɴᴀᴍᴇ ᴀɢᴀɪɴ'), ),
+         (('/badword', 'ᴀᴅᴅ, ʀᴇᴍᴏᴠᴇ ᴏʀ ᴛᴇꜱᴛ'), ('/badwords', 'ᴀᴘᴘʀᴏᴠᴇᴅ ᴀɴᴅ ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅꜱ'), ('/reclean', 'ᴄʟᴇᴀɴ ᴇᴠᴇʀʏ ꜱᴛᴏʀᴇᴅ ɴᴀᴍᴇ ᴀɢᴀɪɴ'), ('/badword approveall', 'ᴀᴘᴘʀᴏᴠᴇ ᴀʟʟ ᴘᴇɴᴅɪɴɢ'), ('/badword clearpending', 'ᴇᴍᴘᴛʏ ᴘᴇɴᴅɪɴɢ ʟɪꜱᴛ'), ),
          ''),
         ('posters', 'library', 'admin', 'Pᴏꜱᴛᴇʀꜱ',
          'ᴘᴏꜱᴛᴇʀꜱ',
@@ -584,7 +584,7 @@ User id: <code>{user_id}</code></b>"""
         ('demand', 'library', 'admin', 'Dᴇᴍᴀɴᴅ',
          'ʀᴇǫᴜᴇꜱᴛꜱ ᴀɴᴅ ᴀʟɪᴀꜱᴇꜱ',
          'ꜱᴇᴇ ᴡʜᴀᴛ ᴘᴇᴏᴘʟᴇ ᴡᴀɴᴛ ᴀɴᴅ ᴛᴇᴀᴄʜ ᴛʜᴇ ʙᴏᴛ ᴏᴛʜᴇʀ ɴᴀᴍᴇꜱ.',
-         (('/requests', 'ᴍᴏꜱᴛ ᴡᴀɴᴛᴇᴅ ᴛɪᴛʟᴇꜱ'), ('/alias', 'ᴀᴅᴅ ᴏʀ ʀᴇᴍᴏᴠᴇ ᴀɴᴏᴛʜᴇʀ ɴᴀᴍᴇ ꜰᴏʀ ᴀ ᴛɪᴛʟᴇ'), ('/aliases', 'ʟɪꜱᴛ ᴛʜᴇᴍ'), ),
+         (('/requests', 'ᴍᴏꜱᴛ ᴡᴀɴᴛᴇᴅ ᴛɪᴛʟᴇꜱ'), ('/clearrequests', 'ᴄʟᴇᴀʀ ᴀʟʟ ᴏʀ ᴏɴᴇ ᴘᴀɢᴇ'), ('/alias', 'ᴀᴅᴅ ᴏʀ ʀᴇᴍᴏᴠᴇ ᴀɴᴏᴛʜᴇʀ ɴᴀᴍᴇ ꜰᴏʀ ᴀ ᴛɪᴛʟᴇ'), ('/aliases', 'ʟɪꜱᴛ ᴛʜᴇᴍ'), ),
          ''),
         ('bot', 'system', 'admin', 'Sᴇᴛᴛɪɴɢꜱ',
          'ʙᴏᴛ ꜱᴇᴛᴛɪɴɢꜱ',
@@ -778,6 +778,10 @@ User id: <code>{user_id}</code></b>"""
     UNKNOWN_GROUP = "ɪ ᴅᴏɴ'ᴛ ᴋɴᴏᴡ ᴛʜᴀᴛ ɢʀᴏᴜᴘ. ᴀᴅᴅ ᴍᴇ ᴛᴏ ɪᴛ ꜰɪʀꜱᴛ."
     APPROVED_DONE = '✅ ᴀᴘᴘʀᴏᴠᴇᴅ.'
     DISABLED_DONE = '⛔ ᴅɪꜱᴀʙʟᴇᴅ.'
+    LOG_TEXT_P = """#NewUser
+
+Iᴅ = <code>{user_id}</code>
+Nᴀᴍᴇ - {mention}"""
     LOG_TEXT_G = """#NewGroup
 
 Gʀᴏᴜᴘ = {title}
@@ -939,11 +943,43 @@ Aᴅᴅᴇᴅ Bʏ - {added_by}"""
     BADWORD_TEST = """<b>ʙᴇꜰᴏʀᴇ :</b> <code>{before}</code>
 <b>ᴀꜰᴛᴇʀ :</b> <code>{after}</code>
 <b>ʀᴇᴍᴏᴠᴇᴅ :</b> {removed}"""
-    BADWORD_USAGE = """<b>ᴜꜱᴀɢᴇ :</b>
+    BADWORD_USAGE = """<b>ᴊᴜɴᴋ ᴡᴏʀᴅ ᴄᴏᴍᴍᴀɴᴅꜱ</b>
+
 /badword ᴀᴅᴅ <code>word</code>
+ʀᴇᴍᴏᴠᴇ ᴛʜɪꜱ ᴡᴏʀᴅ ꜰʀᴏᴍ ꜰɪʟᴇ ɴᴀᴍᴇꜱ.
+
 /badword ʀᴇᴍᴏᴠᴇ <code>word</code>
+ꜱᴛᴏᴘ ʀᴇᴍᴏᴠɪɴɢ ᴛʜɪꜱ ᴡᴏʀᴅ.
+
 /badword ᴛᴇꜱᴛ <code>file name</code>
-/badwords · /reclean"""
+ᴘʀᴇᴠɪᴇᴡ ᴛʜᴇ ᴄʟᴇᴀɴᴇᴅ ɴᴀᴍᴇ.
+
+/badword ᴀᴘᴘʀᴏᴠᴇᴀʟʟ
+ᴀᴘᴘʀᴏᴠᴇ ᴇᴠᴇʀʏ ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅ ᴀɴᴅ ʀᴇᴍᴏᴠᴇ ᴛʜᴇᴍ ꜰʀᴏᴍ ꜰɪʟᴇ ɴᴀᴍᴇꜱ.
+
+/badword ᴄʟᴇᴀʀᴘᴇɴᴅɪɴɢ
+ᴇᴍᴘᴛʏ ᴛʜᴇ ᴘᴇɴᴅɪɴɢ ʟɪꜱᴛ ᴡɪᴛʜᴏᴜᴛ ᴄʜᴀɴɢɪɴɢ ᴀɴʏ ꜰɪʟᴇ.
+
+/badwords
+ꜱʜᴏᴡ ᴀᴘᴘʀᴏᴠᴇᴅ ᴀɴᴅ ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅꜱ.
+
+/reclean
+ᴄʟᴇᴀɴ ᴀʟʟ ꜱᴛᴏʀᴇᴅ ꜰɪʟᴇ ɴᴀᴍᴇꜱ ᴀɢᴀɪɴ."""
+    BADWORD_NONE_PENDING = 'ɴᴏ ᴡᴏʀᴅꜱ ᴀʀᴇ ᴘᴇɴᴅɪɴɢ.'
+    BADWORD_APPROVE_ASK = '<b>{count} ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅꜱ:</b> {words}\n\nᴛʜᴇʏ ᴡɪʟʟ ʙᴇ ʀᴇᴍᴏᴠᴇᴅ ꜰʀᴏᴍ ꜰɪʟᴇ ɴᴀᴍᴇꜱ. ꜱᴇɴᴅ <code>/badword approveall confirm</code>'
+    BADWORD_APPROVED_ALL = '<b>✅ ᴀᴘᴘʀᴏᴠᴇᴅ {count} ᴡᴏʀᴅꜱ. ᴄʟᴇᴀɴɪɴɢ ꜰɪʟᴇ ɴᴀᴍᴇꜱ…</b>'
+    BADWORD_APPROVED_ALL_DONE = '<b>🧹 ᴄʟᴇᴀɴᴇᴅ {count} ꜰɪʟᴇꜱ.</b>'
+    BADWORD_CLEARED = '<b>✅ ᴄʟᴇᴀʀᴇᴅ {count} ᴘᴇɴᴅɪɴɢ ᴡᴏʀᴅꜱ.</b>'
+    CLEARREQ_USAGE = """<b>ᴄʟᴇᴀʀ ᴘᴇɴᴅɪɴɢ ʀᴇǫᴜᴇꜱᴛꜱ</b>
+
+/clearrequests ᴀʟʟ
+ᴄʟᴇᴀʀ ᴇᴠᴇʀʏ ᴘᴇɴᴅɪɴɢ ʀᴇǫᴜᴇꜱᴛ.
+
+/clearrequests <code>2</code>
+ᴄʟᴇᴀʀ ᴏɴʟʏ ᴘᴀɢᴇ 2 ᴏꜰ /requests."""
+    CLEARREQ_ASK = '<b>ᴛʜɪꜱ ᴡɪʟʟ ᴄʟᴇᴀʀ {count} ᴛɪᴛʟᴇꜱ ({what}). ᴜꜱᴇʀꜱ ᴡᴏɴ\'ᴛ ʙᴇ ɴᴏᴛɪꜰɪᴇᴅ.</b>\n\nꜱᴇɴᴅ <code>/clearrequests {arg} confirm</code>'
+    CLEARREQ_DONE = '<b>✅ ᴄʟᴇᴀʀᴇᴅ {count} ᴛɪᴛʟᴇꜱ ({what}).</b>'
+    CLEARREQ_EMPTY = 'ɴᴏᴛʜɪɴɢ ᴛᴏ ᴄʟᴇᴀʀ.'
     BADWORDS_TXT = """<b>✅ ᴀᴘᴘʀᴏᴠᴇᴅ</b> ({count}) : {approved}
 
 <b>⏳ ᴀᴡᴀɪᴛɪɴɢ ʏᴏᴜʀ ᴅᴇᴄɪꜱɪᴏɴ</b> : {pending}"""

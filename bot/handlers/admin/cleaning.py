@@ -24,6 +24,14 @@ log = logging.getLogger(__name__)
 _HTML = enums.ParseMode.HTML
 
 
+def _short(words: list[str], limit: int = 1500) -> str:
+    """A list that fits in one Telegram message."""
+    text = ", ".join(words)
+    if len(text) > limit:
+        text = text[:limit].rsplit(", ", 1)[0] + " …"
+    return html.escape(text)
+
+
 def register(app, ctx: AppContext) -> None:
     cfg = ctx.cfg
     admin = filters.user(list(cfg.admin_ids))
@@ -118,6 +126,29 @@ def register(app, ctx: AppContext) -> None:
             ctx.cleaner.remove(word)
             ok = await ctx.badwords.remove(word)
             return await message.reply_text(script.BADWORD_REMOVED if ok else script.BADWORD_NOT_LISTED)
+        if action == "clearpending":
+            count = await ctx.badwords.clear_pending()
+            return await message.reply_text(script.BADWORD_CLEARED.format(count=count), parse_mode=_HTML)
+        if action == "approveall":
+            words = [p["_id"] for p in await ctx.badwords.pending()]
+            if not words:
+                return await message.reply_text(script.BADWORD_NONE_PENDING)
+            if rest.lower() != "confirm":
+                return await message.reply_text(script.BADWORD_APPROVE_ASK.format(
+                    count=len(words), words=_short(words)), parse_mode=_HTML)
+            for word in words:
+                await ctx.badwords.add(word)
+                ctx.cleaner.add(word)
+            await message.reply_text(script.BADWORD_APPROVED_ALL.format(count=len(words)),
+                                     parse_mode=_HTML)
+
+            async def clean_all() -> None:
+                _, changed = await reclean({"tokens": {"$in": words}})
+                await message.reply_text(script.BADWORD_APPROVED_ALL_DONE.format(count=changed),
+                                         parse_mode=_HTML)
+
+            asyncio.create_task(clean_all())
+            return
         if action == "test" and rest:
             res = ctx.cleaner.clean_filename(rest)
             return await message.reply_text(script.BADWORD_TEST.format(
@@ -131,7 +162,7 @@ def register(app, ctx: AppContext) -> None:
         pending = [p["_id"] for p in await ctx.badwords.pending()]
         await message.reply_text(script.BADWORDS_TXT.format(
             count=len(approved), approved=html.escape(", ".join(approved)) or script.NONE,
-            pending=html.escape(", ".join(pending)) or script.NONE), parse_mode=_HTML)
+            pending=_short(pending) or script.NONE), parse_mode=_HTML)
 
     @app.on_message(filters.private & filters.command("reclean") & admin)
     async def reclean_cmd(client, message):

@@ -74,6 +74,15 @@ class RequestsRepo:
     async def delete_key(self, key: str) -> None:
         await self.col.delete_many({"key": key})
 
+    async def open_keys(self, limit: int | None = None, skip: int = 0) -> list[str]:
+        """Titles of open requests: one page in /requests order, or all of them."""
+        if limit is not None:
+            return [r["_id"] for r in await self.top_open(limit, skip)]
+        return await self.col.distinct("key", {"status": "open"})
+
+    async def delete_keys(self, keys: list[str]) -> None:
+        await self.col.delete_many({"key": {"$in": keys}, "status": "open"})
+
     async def open_by_key(self, key: str) -> list[dict]:
         return await self.col.find({"key": key, "status": "open"}).to_list(length=500)
 

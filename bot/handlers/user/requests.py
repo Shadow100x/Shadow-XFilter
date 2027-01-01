@@ -225,6 +225,25 @@ def register(app, ctx: AppContext) -> None:
         text, markup = await requests_view(0)
         await message.reply_text(text, parse_mode=_HTML, reply_markup=markup)
 
+    @app.on_message(filters.private & filters.command("clearrequests") & admin)
+    async def clear_requests(client, message):
+        args = [a.lower() for a in message.command[1:]]
+        arg = args[0] if args else ""
+        if arg == "all":
+            keys, what = await ctx.requests.open_keys(), "all pages"
+        elif arg.isdecimal() and int(arg) > 0:
+            keys = await ctx.requests.open_keys(_PER_PAGE, (int(arg) - 1) * _PER_PAGE)
+            what = f"page {int(arg)}"
+        else:
+            return await message.reply_text(script.CLEARREQ_USAGE, parse_mode=_HTML)
+        if not keys:
+            return await message.reply_text(script.CLEARREQ_EMPTY)
+        done = args[1:] == ["confirm"]
+        if done:
+            await ctx.requests.delete_keys(keys)
+        text = script.CLEARREQ_DONE if done else script.CLEARREQ_ASK
+        await message.reply_text(text.format(count=len(keys), what=what, arg=arg), parse_mode=_HTML)
+
     @app.on_callback_query(filters.regex(r"^rl\|"))
     async def requests_buttons(client, cq):
         if not ctx.is_admin(cq.from_user.id):

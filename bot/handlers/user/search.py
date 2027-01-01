@@ -15,6 +15,7 @@ from pyrogram.errors import MessageNotModified
 from pyrogram.types import InlineKeyboardMarkup, LinkPreviewOptions
 
 from bot.context import AppContext
+from bot.services.chat.newuser import log_new_user
 from bot.services.chat.format import (
     deep_link,
     display_name,
@@ -355,7 +356,8 @@ def register(app, ctx: AppContext) -> None:
                 return await _reply(message, script.PM_SEARCH_OFF_SHORT)
             return await _reply(message, script.PM_SEARCH_DISABLED_TXT.format(name=html.escape(user.first_name or "")),
                                 InlineKeyboardMarkup([[btn(script.BTN_REQUEST_HERE, url=link)]]))
-        await ctx.users.add(user.id, user.first_name or "")
+        if await ctx.users.add(user.id, user.first_name or ""):
+            await log_new_user(ctx, client, user)
         await _search(message, private=True)
 
     async def _owner_ok(cq, owner: int) -> bool:

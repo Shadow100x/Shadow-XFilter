@@ -17,7 +17,7 @@ _SENDERS = ("send_message", "send_photo", "send_document", "send_rich_message")
 _command: contextvars.ContextVar[tuple[int, int] | None] = contextvars.ContextVar("command", default=None)
 
 COMMANDS = frozenset("""about addbutton addpremium admin_cmd admin_cmds alias aliases approve
-    badword badwords ban bannedusers botsettings broadcast broadcast_cancel channels chats cleanup
+    badword badwords ban bannedusers botsettings broadcast broadcast_cancel channels chats cleanup clearrequests
     connect delbuttons delete delposter disable disconnect filter filters fsub gencode gfilter
     gfilters gstop help imdb index index_cancel latest latestseries logs myplan noposter
     paysupport plan premium premiumusers purge reclean redeem refer refund releases

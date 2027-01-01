@@ -9,6 +9,7 @@ import time
 from pyrogram import enums
 from pyrogram.types import InlineKeyboardMarkup
 
+from bot.services.chat.fonts import styled
 from bot.context import AppContext
 from bot.services.chat.format import fmt_duration, render_caption
 from bot.services.media.streamlink import make_token
@@ -51,7 +52,9 @@ async def deliver(ctx: AppContext, client, user_id: int, unique_id: str, *,
             ctx.cfg.file_caption or script.CAPTION, doc, font=ctx.flags.result_font,
             html_extra={"search_group": script.CAPTION_SEARCH_GROUP.format(
                 url=html.escape(ctx.cfg.group_url)) if ctx.cfg.group_url else ""},
-            bot_username=ctx.bot_username, updates_url=ctx.cfg.updates_url,
+            bot_username=ctx.bot_username,
+            bot_name=styled((ctx.bot_name or ctx.bot_username).lower(), "smallcaps"),
+            updates_url=ctx.cfg.updates_url,
             support_url=ctx.cfg.support_url)
         options = dict(caption=caption, parse_mode=enums.ParseMode.HTML,
                        protect_content=ctx.flags.protect_content,

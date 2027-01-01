@@ -24,7 +24,14 @@ class BadWordsRepo:
         return sorted(r["_id"] for r in await self.words.find({}).to_list(length=None))
 
     async def pending(self) -> list[dict]:
-        return await self.stats.find({"status": "pending"}).to_list(length=50)
+        return await self.stats.find({"status": "pending"}).to_list(length=None)
+
+    async def clear_pending(self) -> int:
+        """Forget the queue. A word can be suggested again if it keeps appearing."""
+        words = [r["_id"] for r in await self.pending()]
+        res = await self.stats.delete_many({"_id": {"$in": words}, "status": "pending"})
+        self._settled.difference_update(words)
+        return res.deleted_count
 
     async def add(self, word: str) -> None:
         await self.words.update_one({"_id": word}, {"$set": {"word": word}}, upsert=True)

@@ -7,6 +7,7 @@ from pyrogram import enums, filters
 from pyrogram.types import InlineKeyboardMarkup, InputMediaPhoto
 
 from bot.context import AppContext
+from bot.services.chat.newuser import log_new_user
 
 _HTML = enums.ParseMode.HTML
 from bot.handlers.user.delivery import deliver
@@ -27,6 +28,8 @@ def register(app, ctx: AppContext) -> None:
             return await ctx.sender.call(message.chat.id, message.reply_text,
                                          script.BANNED_TXT, parse_mode=_HTML)
         is_new = await ctx.users.add(user.id, user.first_name or "")
+        if is_new:
+            await log_new_user(ctx, client, user)
         payload = message.command[1] if len(message.command) > 1 else ""
         if payload.startswith("r_") and is_new and ctx.on_referral is not None:
             await ctx.on_referral(client, user.id, payload[2:])
